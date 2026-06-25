@@ -1,0 +1,112 @@
+
+<app-header></app-header>
+
+<div class="container">
+
+    <!-- Expense Form -->
+    <div class="form-card">
+
+        <h2>💰 Expense Request Form</h2>
+
+        <form (ngSubmit)="addExpense()">
+
+            <input
+                type="number"
+                placeholder="Enter Amount"
+                [(ngModel)]="expense.amount"
+                name="amount"
+                required>
+
+            <input
+                type="date"
+                [(ngModel)]="expense.date"
+                name="date"
+                required>
+
+            <select
+                [(ngModel)]="expense.category"
+                name="category"
+                required>
+
+                <option value="">Select Category</option>
+                <option>Travel</option>
+                <option>Food</option>
+                <option>Accommodation</option>
+                <option>Medical</option>
+                <option>Other</option>
+
+            </select>
+
+            <textarea
+                rows="4"
+                placeholder="Enter Description"
+                [(ngModel)]="expense.description"
+                name="description">
+            </textarea>
+
+            <input
+                type="file"
+                accept="image/*"
+                (change)="onFileSelected($event)">
+
+            <button type="submit">
+                Submit Expense
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-card">
+
+        <h2>📊 Expense Dashboard</h2>
+
+        <!-- Empty State -->
+        <div *ngIf="expenses.length === 0" class="empty-state">
+            <h3>No Expenses Added Yet</h3>
+            <p>Add your first expense request.</p>
+        </div>
+
+        <!-- Expense Cards -->
+        <div class="expense-list">
+
+            <div
+                class="expense-item"
+                *ngFor="let expense of expenses">
+
+                <div class="expense-header">
+                    <h3>₹{{ expense.amount }}</h3>
+                    <span class="pending">
+                        {{ expense.status }}
+                    </span>
+                </div>
+
+                <p>
+                    <strong>📅 Date:</strong>
+                    {{ expense.date }}
+                </p>
+
+                <p>
+                    <strong>📂 Category:</strong>
+                    {{ expense.category }}
+                </p>
+
+                <p>
+                    <strong>📝 Description:</strong>
+                    {{ expense.description }}
+                </p>
+
+                <img
+                    *ngIf="expense.receipt"
+                    [src]="expense.receipt"
+                    class="receipt-img"
+                    alt="Receipt">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

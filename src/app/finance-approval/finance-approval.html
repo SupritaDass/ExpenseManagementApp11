@@ -1,0 +1,161 @@
+
+<app-header></app-header>
+
+<div class="dashboard-container">
+
+ <div class="header">
+
+  <div class="header-content">
+
+    <div>
+      <h1>💰 Finance Dashboard</h1>
+      <p>Manage Expense Payments & Approvals</p>
+    </div>
+
+    <button
+      class="report-btn"
+      (click)="goToReports()">
+
+      📊 View Reports
+
+    </button>
+
+  </div>
+
+</div>
+
+  <div class="tabs">
+    <button
+      [class.active]="activeTab === 'pending'"
+      (click)="activeTab='pending'">
+      Pending ({{ pendingExpenses.length }})
+    </button>
+
+    <button
+      [class.active]="activeTab === 'approved'"
+      (click)="activeTab='approved'">
+      Approved ({{ approvedExpenses.length }})
+    </button>
+
+    <button
+      [class.active]="activeTab === 'rejected'"
+      (click)="activeTab='rejected'">
+      Rejected ({{ rejectedExpenses.length }})
+    </button>
+
+    <button
+      [class.active]="activeTab === 'paid'"
+      (click)="activeTab='paid'">
+      Paid ({{ paidExpenses.length }})
+    </button>
+  </div>
+
+  <!-- Pending Tab -->
+
+  <div *ngIf="activeTab === 'pending'">
+
+    <div class="expense-card"
+      *ngFor="let expense of pendingExpenses">
+
+      <div class="card-header">
+        <h3>{{ expense.employee }}</h3>
+        <span class="pending-badge">
+          Pending
+        </span>
+      </div>
+
+      <div class="details">
+        <p><strong>Amount:</strong> ₹{{ expense.amount }}</p>
+        <p><strong>Category:</strong> {{ expense.category }}</p>
+        <p><strong>Date:</strong> {{ expense.date }}</p>
+      </div>
+
+      <div class="actions">
+        <button
+          class="approve-btn"
+          (click)="approve(expense)">
+          Approve
+        </button>
+
+        <button
+          class="reject-btn"
+          (click)="reject(expense)">
+          Reject
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Approved Tab -->
+
+  <div *ngIf="activeTab === 'approved'">
+
+    <div class="expense-card approved-card"
+      *ngFor="let expense of approvedExpenses">
+
+      <div class="card-header">
+        <h3>{{ expense.employee }}</h3>
+        <span class="approved-badge">
+          Approved
+        </span>
+      </div>
+
+      <p><strong>Amount:</strong> ₹{{ expense.amount }}</p>
+
+      <button
+        class="paid-btn"
+        (click)="markPaid(expense)">
+        Mark as Paid
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Rejected Tab -->
+
+  <div *ngIf="activeTab === 'rejected'">
+
+    <div class="expense-card rejected-card"
+      *ngFor="let expense of rejectedExpenses">
+
+      <div class="card-header">
+        <h3>{{ expense.employee }}</h3>
+        <span class="rejected-badge">
+          Rejected
+        </span>
+      </div>
+
+      <p><strong>Amount:</strong> ₹{{ expense.amount }}</p>
+
+    </div>
+
+  </div>
+
+  <!-- Paid Tab -->
+
+  <div *ngIf="activeTab === 'paid'">
+
+    <div class="expense-card paid-card"
+      *ngFor="let expense of paidExpenses">
+
+      <div class="card-header">
+        <h3>{{ expense.employee }}</h3>
+        <span class="paid-badge">
+          Paid
+        </span>
+      </div>
+
+      <p><strong>Amount:</strong> ₹{{ expense.amount }}</p>
+
+      <div class="payment-success">
+        ✅ Payment Successfully Released
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

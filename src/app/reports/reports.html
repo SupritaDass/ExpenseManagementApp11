@@ -1,0 +1,97 @@
+<div class="reports-container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>📊 Expense Reports Dashboard</h1>
+    <p>Track & Analyze Employee Expenses</p>
+  </div>
+
+  <!-- Summary Cards -->
+
+  <div class="summary-grid">
+
+    <div class="summary-card total-card">
+      <h4>Total Expenses</h4>
+      <h2>₹{{totalExpenses}}</h2>
+    </div>
+
+    <div class="summary-card paid-card">
+      <h4>Total Paid</h4>
+      <h2>₹{{totalPaid}}</h2>
+    </div>
+
+    <div class="summary-card pending-card">
+      <h4>Total Pending</h4>
+      <h2>₹{{totalPending}}</h2>
+    </div>
+
+    <div class="summary-card rejected-card">
+      <h4>Total Rejected</h4>
+      <h2>₹{{totalRejected}}</h2>
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+
+  <div class="filter-section">
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="">All Status</option>
+      <option>Paid</option>
+      <option>Pending</option>
+      <option>Approved</option>
+      <option>Rejected</option>
+    </select>
+
+    <select [(ngModel)]="selectedCategory">
+      <option value="">All Categories</option>
+      <option>Travel</option>
+      <option>Food</option>
+      <option>Accommodation</option>
+      <option>Medical</option>
+    </select>
+
+  </div>
+
+  <!-- Expense Cards -->
+
+  <div class="expense-grid">
+
+    <div
+      class="expense-card"
+      *ngFor="let expense of filteredExpenses">
+
+      <div class="expense-header">
+
+        <h3>{{expense.employee}}</h3>
+
+        <span
+          [ngClass]="{
+            'paid-badge': expense.status==='Paid',
+            'pending-badge': expense.status==='Pending',
+            'approved-badge': expense.status==='Approved',
+            'rejected-badge': expense.status==='Rejected'
+          }">
+
+          {{expense.status}}
+
+        </span>
+
+      </div>
+
+      <div class="expense-details">
+
+        <p>💰 ₹{{expense.amount}}</p>
+
+        <p>📂 {{expense.category}}</p>
+
+        <p>📅 {{expense.date}}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

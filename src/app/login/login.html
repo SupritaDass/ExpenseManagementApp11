@@ -1,0 +1,42 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="logo-section">
+      <h1>💰 Expense Manager</h1>
+      <p>Manage expenses with ease</p>
+    </div>
+
+    <form (ngSubmit)="login()">
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Enter here.."
+          required>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter Password"
+          required>
+      </div>
+
+      <button type="submit">
+        Login
+      </button>
+
+    </form>
+
+    <p class="message">{{ message }}</p>
+
+  </div>
+
+</div>

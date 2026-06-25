@@ -1,0 +1,183 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+.reports-container{
+  min-height:100vh;
+  background:#f5f7fb;
+  padding:20px;
+}
+
+/* Header */
+
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  color:#4f46e5;
+  margin-bottom:8px;
+}
+
+.header p{
+  color:#666;
+}
+
+/* Summary Cards */
+
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.summary-card{
+  padding:16px;
+  border-radius:15px;
+  color:white;
+}
+
+.summary-card h4{
+  font-size:13px;
+  margin-bottom:8px;
+  font-weight:500;
+}
+
+.summary-card h2{
+  font-size:24px;
+}
+
+.total-card{
+  background:#4f46e5;
+}
+
+.paid-card{
+  background:#22c55e;
+}
+
+.pending-card{
+  background:#f59e0b;
+}
+
+.rejected-card{
+  background:#ef4444;
+}
+
+/* Filters */
+
+.filter-section{
+  display:flex;
+  gap:15px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.filter-section select{
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  min-width:180px;
+  background:white;
+}
+
+/* Expense Cards */
+
+.expense-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:15px;
+}
+
+.expense-card{
+  background:white;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  transition:.3s;
+}
+
+.expense-card:hover{
+  transform:translateY(-3px);
+}
+
+.expense-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.expense-header h3{
+  font-size:16px;
+  color:#333;
+}
+
+.expense-details p{
+  margin-bottom:8px;
+  color:#555;
+  font-size:14px;
+}
+
+/* Status Badges */
+
+.paid-badge{
+  background:#dcfce7;
+  color:#166534;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.pending-badge{
+  background:#fef3c7;
+  color:#92400e;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.approved-badge{
+  background:#dbeafe;
+  color:#1d4ed8;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.rejected-badge{
+  background:#fee2e2;
+  color:#991b1b;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+  .summary-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .filter-section{
+    flex-direction:column;
+  }
+
+  .filter-section select{
+    width:100%;
+  }
+
+  .expense-grid{
+    grid-template-columns:1fr;
+  }
+}

@@ -1,0 +1,116 @@
+<app-header></app-header>
+
+
+<div class="dashboard-container">
+
+  <div class="header">
+    <h1>👨‍💼 Manager Dashboard</h1>
+    <p>Review Employee Expense Requests</p>
+  </div>
+
+  <div class="tabs">
+
+    <button
+      [class.active]="activeTab==='pending'"
+      (click)="activeTab='pending'">
+
+      Pending ({{pendingExpenses.length}})
+    </button>
+
+    <button
+      [class.active]="activeTab==='approved'"
+      (click)="activeTab='approved'">
+
+      Approved ({{approvedExpenses.length}})
+    </button>
+
+    <button
+      [class.active]="activeTab==='rejected'"
+      (click)="activeTab='rejected'">
+
+      Rejected ({{rejectedExpenses.length}})
+    </button>
+
+  </div>
+
+  <!-- Pending -->
+
+  <div *ngIf="activeTab==='pending'">
+
+    <div
+      class="expense-card"
+      *ngFor="let expense of pendingExpenses">
+
+      <h3>{{expense.employee}}</h3>
+
+      <p><strong>Amount:</strong> ₹{{expense.amount}}</p>
+
+      <p><strong>Category:</strong> {{expense.category}}</p>
+
+      <p><strong>Date:</strong> {{expense.date}}</p>
+
+      <p><strong>Description:</strong> {{expense.description}}</p>
+
+      <div class="actions">
+
+        <button
+          class="approve-btn"
+          (click)="approve(expense)">
+
+          Approve
+        </button>
+
+        <button
+          class="reject-btn"
+          (click)="reject(expense)">
+
+          Reject
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Approved -->
+
+  <div *ngIf="activeTab==='approved'">
+
+    <div
+      class="expense-card approved"
+      *ngFor="let expense of approvedExpenses">
+
+      <h3>{{expense.employee}}</h3>
+
+      <p>₹{{expense.amount}}</p>
+
+      <span class="badge approved-badge">
+        Approved
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- Rejected -->
+
+  <div *ngIf="activeTab==='rejected'">
+
+    <div
+      class="expense-card rejected"
+      *ngFor="let expense of rejectedExpenses">
+
+      <h3>{{expense.employee}}</h3>
+
+      <p>₹{{expense.amount}}</p>
+
+      <span class="badge rejected-badge">
+        Rejected
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
